@@ -11,7 +11,7 @@
 
 Name:           setools
 Version:        4.1.1
-Release:        14%{?setools_pre_ver:.%{setools_pre_ver}}%{?dist}
+Release:        15%{?setools_pre_ver:.%{setools_pre_ver}}%{?dist}
 Summary:        Policy analysis tools for SELinux
 
 License:        GPLv2
@@ -31,10 +31,8 @@ BuildRequires:  libsepol-devel >= %{sepol_ver}
 BuildRequires:	sepol-static-devel >= %{sepol_ver}
 BuildRequires:  qt5-qtbase-devel
 BuildRequires:  swig
-BuildRequires:  python2-devel
-BuildRequires:  python2-setuptools
 BuildRequires:  python3-devel
-BuildRequires:  python3dist(setuptools)
+BuildRequires:  python%{pyver}dist(setuptools)
 
 # BuildArch:      
 Requires:       python3-%{name} = %{version}-%{release}
@@ -76,19 +74,6 @@ This package includes the following console tools:
   sedta        Perform domain transition analyses.
   seinfoflow   Perform information flow analyses.
 
-
-%package     -n python2-setools
-Summary:     Policy analysis tools for SELinux  
-Provides:	python2-setools = %{EVRD}
-Provides: %{name}-python = %{version}-%{release}
-Obsoletes: %{name}-python < %{version}-%{release}
-Requires:    python2-enum34
-Requires:    python2-setuptools
-
-%description -n python2-setools
-SETools is a collection of graphical tools, command-line tools, and
-Python 2 modules designed to facilitate SELinux policy analysis.
-
 %package     -n python3-setools
 Summary:     Policy analysis tools for SELinux  
 Obsoletes:   setools-libs < 4.0.0
@@ -116,34 +101,11 @@ Python modules designed to facilitate SELinux policy analysis.
 cp -a ../setools-%{version}%{?setools_pre_ver:-%{setools_pre_ver}} ../setools-%{version}%{?setools_pre_ver:-%{setools_pre_ver}}-python2
 
 %build
-# Remove CFLAGS=... for noarch packages (unneeded)
-CFLAGS="%{optflags}" %{__python3} setup.py build
-
-pushd ../setools-%{version}%{?setools_pre_ver:-%{setools_pre_ver}}-python2
-# Remove CFLAGS=... for noarch packages (unneeded)
-CFLAGS="%{optflags}" %{__python2} setup.py build
-popd
-
+%py_build
 
 %install
-pushd ../setools-%{version}%{?setools_pre_ver:-%{setools_pre_ver}}-python2
-%{__python2} setup.py install --root %{buildroot}
-popd
-
 rm -rf %{buildroot}%{_bindir}
-%{__python3} setup.py install --root %{buildroot}
-
-%check
-%if %{?_with_check:1}%{!?_with_check:0}
-%{__python3} setup.py test
-
-pushd ../setools-%{version}%{?setools_pre_ver:-%{setools_pre_ver}}-python2
-%{__python2} setup.py test
-popd
-%endif
-
-
-%files
+%py_install
 
 %files console
 %{_bindir}/sediff
@@ -158,10 +120,6 @@ popd
 %{_bindir}/seinfoflow
 %{_mandir}/man1/sedta*
 %{_mandir}/man1/seinfoflow*
-
-%files -n python2-setools
-%license COPYING COPYING.GPL COPYING.LGPL
-%{python2_sitearch}/*
 
 %files -n python3-setools
 %license COPYING COPYING.GPL COPYING.LGPL
