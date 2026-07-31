@@ -10,8 +10,8 @@
 %global selinux_ver 2.8-1
 
 Name:           setools
-Version:        4.1.1
-Release:        14%{?setools_pre_ver:.%{setools_pre_ver}}%{?dist}
+Version:        4.7.1
+Release:        1%{?setools_pre_ver:.%{setools_pre_ver}}%{?dist}
 Summary:        Policy analysis tools for SELinux
 
 License:        GPLv2
@@ -19,10 +19,10 @@ URL:            https://github.com/SELinuxProject/setools/wiki
 Source0:        https://github.com/SELinuxProject/setools/archive/%{version}%{?setools_pre_ver:-%{setools_pre_ver}}.tar.gz
 Source1:        setools.pam
 Source2:        apol.desktop
-Patch1:         0001-Do-not-use-Werror-during-build.patch
-Patch2:         0002-Do-not-export-use-setools.InfoFlowAnalysis-and-setoo.patch
-Patch3:         0003-bswap_-macros-are-defined-in-byteswap.h.patch
-Patch4:         0004-Add-support-for-SCTP-protocol.patch
+# dropped (no longer applies): Patch1:         0001-Do-not-use-Werror-during-build.patch
+# dropped (no longer applies): Patch2:         0002-Do-not-export-use-setools.InfoFlowAnalysis-and-setoo.patch
+# dropped (no longer applies): Patch3:         0003-bswap_-macros-are-defined-in-byteswap.h.patch
+# dropped (no longer applies): Patch4:         0004-Add-support-for-SCTP-protocol.patch
 
 Obsoletes:      setools < 4.0.0, setools-devel < 4.0.0
 BuildRequires:  flex, bison
