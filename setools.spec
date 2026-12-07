@@ -6,7 +6,7 @@
 
 Name:           setools
 Version:        4.7.1
-Release:        1%{?setools_pre_ver:.%{setools_pre_ver}}
+Release:        2%{?setools_pre_ver:.%{setools_pre_ver}}
 Summary:        Policy analysis tools for SELinux
 
 License:        GPLv2
@@ -30,7 +30,7 @@ BuildRequires:	pkgconfig(python)
 BuildRequires:	python-setuptools
 
 # BuildArch:      
-Requires:       python3-%{name} = %{version}-%{release}
+Requires:       python-%{name} = %{EVRD}
 
 %description
 SETools is a collection of graphical tools, command-line tools, and
@@ -39,7 +39,7 @@ Python modules designed to facilitate SELinux policy analysis.
 %package     console
 Summary:     Policy analysis command-line tools for SELinux
 License:     GPLv2
-Requires:    python3-setools = %{version}-%{release}
+Requires:    python-setools = %{EVRD}
 Requires:    libselinux >= %{selinux_ver}
 
 %description console
@@ -56,9 +56,9 @@ This package includes the following console tools:
 %package     console-analyses
 Summary:     Policy analysis command-line tools for SELinux
 License:     GPLv2
-Requires:    python3-setools = %{version}-%{release}
+Requires:    python-setools = %{EVRD}
 Requires:    libselinux >= %{selinux_ver}
-Requires:    python3-networkx
+Requires:    python-networkx
 
 %description console-analyses
 SETools is a collection of graphical tools, command-line tools, and
@@ -70,22 +70,21 @@ This package includes the following console tools:
   seinfoflow   Perform information flow analyses.
 
 
-%package     -n python3-setools
-Summary:     Policy analysis tools for SELinux  
+%package     -n python-setools
+Summary:     Policy analysis tools for SELinux
 Obsoletes:   setools-libs < 4.0.0
-Provides:    python3-setools = %{EVRD}
-Provides:    python-setools = %{EVRD}
-Requires:    python3-setuptools
+%rename      python3-setools
+Requires:    python-setuptools
 
-%description -n python3-setools
+%description -n python-setools
 SETools is a collection of graphical tools, command-line tools, and
-Python 3 modules designed to facilitate SELinux policy analysis.
+Python modules designed to facilitate SELinux policy analysis.
 
 %package     gui
 Summary:     Policy analysis graphical tools for SELinux
-Requires:    python3-setools = %{version}-%{release}
+Requires:    python-setools = %{EVRD}
 Requires:    python-qt5
-Requires:    python3-networkx
+Requires:    python-networkx
 
 %description gui
 SETools is a collection of graphical tools, command-line tools, and
@@ -123,12 +122,12 @@ python setup.py test
 %{_mandir}/man1/sedta*
 %{_mandir}/man1/seinfoflow*
 
-%files -n python3-setools
+%files -n python-setools
 %license COPYING COPYING.GPL COPYING.LGPL
-%{python3_sitearch}/setools
-%{python3_sitearch}/setools-*
+%{python_sitearch}/setools
+%{python_sitearch}/setools-*
 
 %files gui
 %{_bindir}/apol
-%{python3_sitearch}/setoolsgui
+%{python_sitearch}/setoolsgui
 %{_mandir}/man1/apol*
