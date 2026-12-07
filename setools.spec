@@ -50,6 +50,7 @@ libraries designed to facilitate SELinux policy analysis.
 
 This package includes the following console tools:
 
+  sechecker    Check a policy against a configuration.
   sediff       Compare two policies to find differences.
   seinfo       List policy components.
   sesearch     Search rules (allow, type_transition, etc.)
@@ -82,6 +83,16 @@ Requires:    python-setuptools
 SETools is a collection of graphical tools, command-line tools, and
 Python modules designed to facilitate SELinux policy analysis.
 
+%package     mcp
+Summary:     Policy analysis MCP server for SELinux
+Group:       Security
+License:     GPLv2
+Requires:    python-setools = %{EVRD}
+
+%description mcp
+MCP server that exposes SELinux policy analysis to clients.
+The server imports the fastmcp module when it starts.
+
 %package     gui
 Summary:     Policy analysis graphical tools for SELinux
 Requires:    python-setools = %{EVRD}
@@ -111,25 +122,36 @@ python setup.py test
 %files
 
 %files console
+%{_bindir}/sechecker
 %{_bindir}/sediff
 %{_bindir}/seinfo
 %{_bindir}/sesearch
+%{_mandir}/man1/sechecker*
 %{_mandir}/man1/sediff*
 %{_mandir}/man1/seinfo*
 %{_mandir}/man1/sesearch*
+%{_mandir}/ru/man1/sediff*
+%{_mandir}/ru/man1/seinfo*
+%{_mandir}/ru/man1/sesearch*
 
 %files console-analyses
 %{_bindir}/sedta
 %{_bindir}/seinfoflow
 %{_mandir}/man1/sedta*
 %{_mandir}/man1/seinfoflow*
+%{_mandir}/ru/man1/sedta*
+%{_mandir}/ru/man1/seinfoflow*
 
 %files -n python-setools
 %license COPYING COPYING.GPL COPYING.LGPL
 %{python_sitearch}/setools
 %{python_sitearch}/setools-*
 
+%files mcp
+%{_bindir}/setools-mcp
+
 %files gui
 %{_bindir}/apol
 %{python_sitearch}/setoolsgui
 %{_mandir}/man1/apol*
+%{_mandir}/ru/man1/apol*
