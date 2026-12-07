@@ -24,6 +24,7 @@ BuildRequires:  flex, bison
 BuildRequires:  glibc-devel, gcc, git
 BuildRequires:  libsepol-devel >= %{sepol_ver}
 BuildRequires:	sepol-static-devel >= %{sepol_ver}
+BuildRequires:	pkgconfig(libselinux)
 BuildRequires:  qt5-qtbase-devel
 BuildRequires:	swig
 BuildRequires:	pkgconfig(python)
