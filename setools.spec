@@ -8,7 +8,7 @@ Name:           setools
 Version:        4.7.1
 Release:        2%{?setools_pre_ver:.%{setools_pre_ver}}
 Summary:        Policy analysis tools for SELinux
-
+Group:          Security
 License:        GPLv2
 URL:            https://github.com/SELinuxProject/setools/wiki
 Source0:        https://github.com/SELinuxProject/setools/archive/%{version}%{?setools_pre_ver:-%{setools_pre_ver}}.tar.gz
@@ -27,7 +27,8 @@ BuildRequires:	sepol-static-devel >= %{sepol_ver}
 BuildRequires:  qt5-qtbase-devel
 BuildRequires:	swig
 BuildRequires:	pkgconfig(python)
-BuildRequires:	python-setuptools
+BuildRequires:	python%{pyver}dist(setuptools)
+BuildRequires:	python%{pyver}dist(cython) >= 3
 
 # BuildArch:      
 Requires:       python-%{name} = %{EVRD}
